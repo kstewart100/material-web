@@ -46,6 +46,8 @@ export const CLOSE_DURATION_MS = 75;
  * @csspart surface - The surface container of the snackbar.
  * @csspart label - The container wrapping the label content.
  * @csspart actions - The container wrapping action and dismiss slots.
+ * @csspart action - The built-in action button rendered when `action-label` is set.
+ * @csspart dismiss - The built-in dismiss button rendered when `has-close-button` is set.
  * @cssprop --action-label-text-color - Action button label text color.
  * @cssprop --action-label-text - Action button label typography.
  * @cssprop --action-label-text-axes - Action button label typography font variation settings.
@@ -62,8 +64,8 @@ export const CLOSE_DURATION_MS = 75;
  * @cssprop --min-width - Minimum surface width in wide layout.
  * @cssprop --max-width - Maximum surface width in wide layout.
  * @cssprop --min-height - Minimum surface height.
- * @cssprop --bottom-offset - Inset block end distance from container bottom.
- * @cssprop --position - CSS position property (`absolute` by default).
+ * @cssprop --bottom-offset - Inset block end distance from the bottom of the viewport, or of the positioned parent when `--position` is `absolute`.
+ * @cssprop --position - CSS position property (`fixed` by default, so the snackbar stays at the bottom of the viewport on a scrolled page). Set `absolute` to contain it in a positioned parent.
  * @cssprop --z-index - Z-index of the snackbar.
  */
 export class SnackbarElement extends LitElement {
@@ -119,7 +121,9 @@ export class SnackbarElement extends LitElement {
   @property({type: Number, attribute: 'timeout-ms'}) timeoutMs = 5000;
 
   /**
-   * Whether the snackbar should be positioned relative to the viewport (fixed).
+   * Forces `position: fixed`, overriding any `--position` value. The snackbar
+   * is already viewport-fixed by default, so this is only needed to undo an
+   * overridden `--position: absolute`.
    */
   @property({type: Boolean, reflect: true}) fixed = false;
 
@@ -431,6 +435,7 @@ export class SnackbarElement extends LitElement {
                   ? html`
                       <button
                         type="button"
+                        part="action"
                         class="${button({
                           color: 'text',
                           size: 'sm',
@@ -446,6 +451,7 @@ export class SnackbarElement extends LitElement {
                   ? html`
                       <button
                         type="button"
+                        part="dismiss"
                         class="${iconButton({
                           color: 'standard',
                           size: 'sm',

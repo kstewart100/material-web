@@ -110,12 +110,12 @@ export class ListItemElement extends baseClass {
   /**
    * Whether the list item is selected.
    */
-  @property({type: Boolean}) checked = false;
+  @property({type: Boolean, reflect: true}) checked = false;
 
   /**
    * Whether the list item is disabled.
    */
-  @property({type: Boolean}) disabled = false;
+  @property({type: Boolean, reflect: true}) disabled = false;
 
   /**
    * Whether the list item is non-interactive.
@@ -136,12 +136,13 @@ export class ListItemElement extends baseClass {
     }
 
     // Needed for closure conformance
-    const {ariaLabel} = this as ARIAMixinStrict;
+    const {ariaLabel, ariaDescription} = this as ARIAMixinStrict;
     return html`<button
       part="list-item"
       class="${listItem(state)}"
       ?disabled=${this.disabled}
-      aria-label=${ariaLabel || nothing}>
+      aria-label=${ariaLabel || nothing}
+      aria-description=${ariaDescription || nothing}>
       ${this.renderContent()}
     </button>`;
   }

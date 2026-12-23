@@ -69,6 +69,7 @@ const baseClass = mixinDelegatesAria(
  *
  * @fires {InputEvent} input - Fired when the slider value changes from user interaction. --bubbles --composed
  * @fires {Event} change - Fired when the slider value commit changes from user interaction. --bubbles
+ * @csspart slider - The slider's root element, which holds its tokens.
  * @cssprop --active-track-color
  * @cssprop --inactive-track-color
  * @cssprop --handle-color
@@ -791,6 +792,7 @@ export class SliderElement extends baseClass {
     }
 
     const isVertical = this.orientation === 'vertical';
+    const {ariaDescription} = this as ARIAMixinStrict;
     const isRange = this.isRange;
 
     const styles = computeSliderProperties({
@@ -840,6 +842,7 @@ export class SliderElement extends baseClass {
 
     return html`
       <div
+        part="slider"
         class="${classMap(
           sliderClasses({
             disabled: this.disabled,
@@ -863,6 +866,7 @@ export class SliderElement extends baseClass {
               .step=${String(this.step)}
               .value=${String(this.renderValueStart)}
               aria-label=${this.renderAriaLabelStart || nothing}
+              aria-description=${ariaDescription || nothing}
               aria-valuetext=${this.renderAriaValueTextStart || nothing}
               aria-valuemin=${this.min}
               aria-valuemax=${this.valueEnd ?? this.max}
@@ -892,6 +896,7 @@ export class SliderElement extends baseClass {
           .step=${String(this.step)}
           .value=${String(this.renderValueEnd)}
           aria-label=${this.renderAriaLabelEnd || nothing}
+          aria-description=${ariaDescription || nothing}
           aria-valuetext=${this.renderAriaValueTextEnd || nothing}
           aria-valuemin=${isRange ? (this.valueStart ?? this.min) : this.min}
           aria-valuemax=${this.max}

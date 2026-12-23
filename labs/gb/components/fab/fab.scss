@@ -7,8 +7,7 @@
 @use 'fab-tokens';
 // go/keep-sorted end
 
-// TODO: add any md.comp dependencies (e.g. md.comp.ripple)
-@layer md.sys, md.comp.dependencies;
+@layer md.sys, md.comp.ripple, md.comp.focus-ring;
 @layer md.comp.fab {
   .fab {
     & {
@@ -74,6 +73,10 @@
       animation: var(--ripple-animation), var(--focus-ring-animation);
       --md-icon-color: var(--icon-color);
       --md-icon-size: var(--icon-size);
+    }
+
+    &:not(:disabled, .disabled, [aria-disabled='true']) {
+      cursor: pointer;
     }
   }
 }
